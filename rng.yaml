@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  generation: 2
+  name: rng
+  namespace: default
+  resourceVersion: "38989"
+  uid: d079b1b2-32b4-43ee-8344-afd20fc9e4f3
+spec:
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: rng
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-02-19T14:31:03+01:00"
+      creationTimestamp: "2026-02-19T14:31:03Z"
+      labels:
+        app: rng
+    spec:
+      containers:
+        - image: dockercoins/rng:v0.1
+          imagePullPolicy: IfNotPresent
+          name: rng
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            limits:
+              cpu: 200m
+              memory: 256Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+
